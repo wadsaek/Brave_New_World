@@ -103,8 +103,9 @@ local function dropItems(player, name, count)
                 if inventory.supports_bar() then
                     inventory.set_bar() -- clear bar (the chest size limiter)
                 end
-                inserted = inserted + inventory.insert{name = name, count = count}
-                count = count - inserted
+                local added = inventory.insert{name = name, count = count}
+                inserted = inserted + added
+                count = count - added
                 if inventory.supports_bar() then
                     inventory.set_bar(barpos) -- reset bar
                 end
