@@ -121,7 +121,7 @@ local function dropItems(player, name, count)
     if count > 0 then
         -- now we're forced to spill items
         entity = entity or storage.forces[player.force.name].roboport
-        entity.surface.spill_item_stack(entity.position, { name = name, count = count }, false, entity.force, false)
+        entity.surface.spill_item_stack{ position = entity.position, stack = { name = name, count = count }, enable_looted = false, force = entity.force, allow_belts = false }
     end
 end
 
@@ -523,8 +523,8 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function(event)
                     out_of_storage = true
                     local inventory = entity.get_inventory(defines.inventory.robot_cargo)
                     if inventory then
-                        for name, count in pairs(inventory.get_contents()) do
-                            entity.surface.spill_item_stack(entity.position, {name = name, count = count})
+                        for _, item in pairs(inventory.get_contents()) do
+                            entity.surface.spill_item_stack{ position = entity.position, stack = { name = item.name, count = item.count, quality = item.quality } }
                         end
                     end
                     entity.clear_items_inside()
